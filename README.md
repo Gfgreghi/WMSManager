@@ -1,137 +1,148 @@
-<h1><div align=center>SISTEMA WMS</div></h1>
+# WMSManager
 
+# About the Project
 
-# Sobre o Projeto
+WMSManager is a backend inventory management system built with **FastAPI**. The project is designed around a business context similar to small grocery stores and neighborhood markets.
 
-Esse projeto consiste em um sistema back-end **FastAPI** de um software de gerenciamento de estoque baseado em um contexto especialmente proximo de mercados de bairro e mercearias.
+# Technology Stack
 
----
+![Python](https://img.shields.io/badge/python-%233670A0.svg?style=for-the-badge&logo=python&logoColor=ffdd54) ![FastAPI](https://img.shields.io/badge/fastapi-%23009688.svg?style=for-the-badge&logo=fastapi&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-%234479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
 
-# Stack Tecnologica
+![SQLAlchemy](https://img.shields.io/badge/sqlalchemy-%23D71F00.svg?style=for-the-badge&logo=sqlalchemy&logoColor=white) ![Pydantic](https://img.shields.io/badge/pydantic-%23E92063.svg?style=for-the-badge&logo=pydantic&logoColor=white) ![JWT](https://img.shields.io/badge/json%20web%20tokens-%23000000.svg?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
 
-![Python](https://img.shields.io/badge/python-%233670A0.svg?style=for-the-badge&logo=python&logoColor=ffdd54) ![FastAPI](https://img.shields.io/badge/fastapi-%23009688.svg?style=for-the-badge&logo=fastapi&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-%234479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white) 
-![SQLAlchemy](https://img.shields.io/badge/sqlalchemy-%23D71F00.svg?style=for-the-badge&logo=sqlalchemy&logoColor=white) ![Pydantic](https://img.shields.io/badge/pydantic-%23E92063.svg?style=for-the-badge&logo=pydantic&logoColor=white) ![JWT](https://img.shields.io/badge/json%20web%20tokens-%23000000.svg?style=for-the-badge&logo=jsonwebtokens&logoColor=white) 
+# Features
 
+## Inventory Management
 
-# Funcionalidades
+The system provides full **CRUD** functionality for inventory management, allowing users to:
 
-## Estoque
+- **Create** inventory items and storage aisles.
+- **Retrieve** information about specific items and aisles.
+- **Update** item and aisle information.
+- **Delete** item and aisle records.
+- **Assign** inventory items to specific aisles.
 
-O sistema contem todas as funcionalidades **CRUD** para gerenciamento de estoque e itens, sendo possivel:
-* **cadastrar** itens e corredores do estoque
-* **ver** informações sobre determinado item ou corredor
-* **atualizar** informações dos corredores e itens
-* **deletar** registros de corredores e itens
-* **adcionar** registro de itens em um corredor
+## Authentication and Authorization
 
-## Autenticação e Autorização
+The system uses **JWT (JSON Web Token)**-based authentication and **RBAC (Role-Based Access Control)** for authorization.
 
-O sistema utiliza-se de autenticação por token **JWT** (JSON Web Token) para autenticação e um modelo **RBAC** (Roled-Base Acess Control) para autorização
+The authentication flow works as follows:
 
-o fluxo de autenticação ocorre da seguinte forma:
+1. Users register through the `/auth/signup` endpoint.
+2. Users authenticate through the `/auth/signin` endpoint.
+3. After successful authentication, the API generates a JWT access token.
+4. The token must be included in requests that require authentication through the `Authorization` header.
 
-1. O usuario é cadastrado através do endpoint `/auth/signup`
-2. O usuario realiza login através de `/auth/signin`
-3. Após a autenticação a API gera um acess token JWT
-4. O token deve ser enviado nas requisições que exigem autenticação através do header `Authorization` 
+The header must follow this structure:
 
-esse header deve ser enviado seguindo a seguinte estrutura:
 ```http
-"Authorization": "Bearer {access_token}"
+Authorization: Bearer {access_token}
 ```
 
-Certos endpoints requerem permissões associadas a cargos (`role`) especificos.
+Certain endpoints require specific permissions associated with user roles.
 
-Por padrão o cargo de usuarios cadastrados por meio do endpoint `/auth/signup` é o de `user`.
+By default, users registered through `/auth/signup` are assigned the `user` role.
 
-O cadastro de usuarios com outros cargos é feito através do endpoint `/auth/admin/signup`, que requer permissões de administrador (`admin`)
+Users with other roles can be registered through the `/auth/admin/signup` endpoint, which requires administrator (`admin`) permissions.
 
-## Administração de Usuarios
+## User Management
 
-Usuarios podem ser **gerenciados** por administradores e outros usuarios autorizados apartir dos endpoints disponiveis em `/users/`
+Users can be managed by administrators and other authorized users through the endpoints available under `/users/`.
 
-Sendo possivel:
-* **visualizar** informações não sensiveis de usuarios apartir do **id de usuario**, mediante a permissão necessaria
-* **editar** informações como nome e email
-* **editar** cargo/atividade, mediante a permissão necessaria
+Available operations include:
 
-Usuarios Comuns podem somente visualizar e alterar suas proprias informações, não podendo alterar seu cargo ou atividade da conta.
+- **Retrieve** non-sensitive user information using a user ID, subject to the required permissions.
+- **Update** user information, such as name and email.
+- **Modify** user roles and account status, subject to the required permissions.
 
-# Instalação e Configuração
-## Pré Requisitos:
-* **Docker & Docker Compose**
-* **GIT**
-## Clonando o repositorio
-O primeiro passo para fazer a instalação é clonar o repositorio do Github apartir do comando a seguir:
+Regular users can only view and update their own information. They cannot modify their roles or account status.
+
+# Installation and Configuration
+
+## Prerequisites
+
+- **Docker and Docker Compose**
+- **Git**
+
+## Cloning the Repository
+
+First, clone the GitHub repository:
+
 ```bash
-git clone https://github.com/Gfgreghi/sistema_de_estoque/
-
+git clone https://github.com/Gfgreghi/sistema_de_estoque.git
+cd sistema_de_estoque
 ```
 
-## Configuração do Ambiente
-O sistema utiliza variáveis de ambiente para configurar parâmetros relacionados à autenticação e ao banco de dados.
+## Environment Configuration
 
-Crie um arquivo `.env` na raiz do projeto com base no arquivo `env.example`
+The application uses environment variables to configure authentication and database settings.
 
-Nele deve conter as seguintes variáveis:
+Create a `.env` file in the project root directory using `env.example` as a template.
+
+The file should contain the following variables:
 
 ```env
-SECRET_KEY=sua_chave_secreta
+SECRET_KEY=your_secret_key
 ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=30
 
 MYSQL_DATABASE=storage
 MYSQL_USER=storage_app
-MYSQL_PASSWORD=sua_senha
-MYSQL_ROOT_PASSWORD=outra_senha_forte
+MYSQL_PASSWORD=your_password
+MYSQL_ROOT_PASSWORD=another_strong_password
 ```
 
-## Inicializando a API
-Para inicializar a API é necessario iniciar os containers Docker apartir do `docker-compose.yml`
+## Running the API
 
-Isso pode ser feito apartir do comando:
+To start the application, run the Docker containers using the `docker-compose.yml` file.
+
+Run:
+
 ```bash
-docker compose up 
+docker compose up
 ```
-ou
+
+Or, to run the containers in detached mode:
+
 ```bash
 docker compose up -d
 ```
-apartir desse momento, é possivel utilizar a API apartir da url:
+
+Once the containers are running, the API will be available at:
 
 ```url
 http://localhost:8000
 ```
 
-# Documentação da API
+# API Documentation
 
-A API possui documentação interativa baseada em OpenAPI, disponibilizada pelo FastAPI.
+The API provides interactive documentation based on the OpenAPI specification, automatically generated by FastAPI.
 
-A documentação pode ser acessada através de:
+It can be accessed at:
 
 http://localhost:8000/docs
 
-# Estrutura do projeto
+# Project Structure
 
-```
+```text
 app/
 ├── api/
-│   ├── dependencies.py -> Funções de dependencia 
-│   └── routes/ -> rotas de requisição da API
+│   ├── dependencies.py  # Dependency functions
+│   └── routes/          # API request endpoints
 ├── core/
-│   ├── db.py -> configuração e criação da engine do banco de dados
-│   ├── config.py -> configuração das variaveis de ambiente
-│   └── security.py -> funções de segurança como JWT ou Hash de senha
-├── crud/ -> operações de criação, consulta, atualização e remoção de dados
-├── models/ -> modelos ORM utilizados pela aplicação
-├── schemas/ -> schemas de entrada e saida
-└── main.py -> inicialização da aplicação
+│   ├── db.py            # Database engine configuration and initialization
+│   ├── config.py        # Environment variable configuration
+│   └── security.py      # Security utilities, including JWT and password hashing
+├── crud/                # Create, read, update, and delete operations
+├── models/              # SQLAlchemy ORM models
+├── schemas/             # Input and output schemas
+└── main.py              # Application entry point
 ```
 
-# Proximos Passos
+# Roadmap
 
-- [x] Aplicar Containers no projeto utilizando Docker
-- [ ] Refactor com o objetivo de padronizar nomenclaturas de funções e variaveis.
-- [ ] Tornar a documentação mais clara e util
-- [ ] Migrar as sintaxe para um padrão mais atualizado
-- [ ] Tornar o projeto completamente assincrono
+- [x] Containerize the application using Docker.
+- [ ] Refactor the codebase to standardize function and variable naming conventions.
+- [ ] Improve the clarity and usefulness of the project documentation.
+- [ ] Update the codebase to follow more modern syntax conventions.
+- [ ] Make the application fully asynchronous.
